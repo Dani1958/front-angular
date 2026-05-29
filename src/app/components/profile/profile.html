@@ -1,4 +1,6 @@
 <div class="profile-container">
+  <h1 class="page-title">Mi Perfil</h1>
+
   @if (loading()) {
     <p class="status">Cargando perfil...</p>
   } @else if (errorMsg()) {
@@ -7,7 +9,7 @@
   } @else if (user(); as u) {
     <div class="profile-card">
       <div class="avatar">{{ u.name.charAt(0) }}{{ u.lastname.charAt(0) }}</div>
-      <h1>{{ u.name }} {{ u.lastname }}</h1>
+      <h2>{{ u.name }} {{ u.lastname }}</h2>
       <span class="role-badge">{{ u.rol }}</span>
 
       <div class="info-row">
