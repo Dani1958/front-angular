@@ -23,7 +23,16 @@ export class Auth {
     return this.http.get<User>(`${this.API}/profile/${id}`);
   }
 
-  logout(): void {
+  logout(): Observable<void> {
+    return this.http.post<void>(`${this.API}/logout`, {}).pipe(
+      tap({
+        next: () => this.clearSession(),
+        error: () => this.clearSession(),
+      })
+    );
+  }
+
+  private clearSession(): void {
     localStorage.removeItem('token');
     localStorage.removeItem('userId');
     localStorage.removeItem('user');
